@@ -5,5 +5,5 @@ from domain.rankings import calculate
 
 def run(conn, kind, payload):
     if kind == "rank_arrangements":
-        return calculate(conn, payload["code"], payload["revision"])
+        return calculate(conn, payload)
     raise DomainError(422, "Unknown ensemble ranking task")

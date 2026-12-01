@@ -7,7 +7,9 @@ def seed(conn):
     )
     expected = ["REF-A", "REF-B", "REF-C", "REF-D"]
     with conn.cursor() as cursor:
-        cursor.executemany("INSERT INTO evaluator_anchors VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING",
-                           [("CAL-ONE", "EVAL-ALPHA", expected, expected),
-                            ("CAL-TWO", "EVAL-BETA", expected, list(reversed(expected))),
-                            ("CAL-THREE", "EVAL-GAMMA", expected, ["REF-A", "REF-C", "REF-B", "REF-D"])])
+        cursor.executemany(
+            "INSERT INTO evaluator_anchors(code,evaluator_code,expected,observed,provenance) "
+            "VALUES (%s,%s,%s,%s,'independent') ON CONFLICT DO NOTHING",
+            [("CAL-ONE", "EVAL-ALPHA", expected, expected),
+             ("CAL-TWO", "EVAL-BETA", expected, list(reversed(expected))),
+             ("CAL-THREE", "EVAL-GAMMA", expected, ["REF-A", "REF-C", "REF-B", "REF-D"])])

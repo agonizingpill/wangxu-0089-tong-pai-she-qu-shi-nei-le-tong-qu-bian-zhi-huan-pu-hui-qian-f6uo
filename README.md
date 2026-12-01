@@ -26,3 +26,5 @@ curl -fsS http://localhost:18668/health
 7. 19:10 补授权后由独立统筹签发本次换谱册。
 
 历史参照成对一致率以 Beta(1,1) 先验平滑，实时排序权重为 0.25+0.75×可靠度。对所有候选加权 Borda，确定性并列排序，保留票修订及数据摘要。声部枚举在 `scores.py`；总谱打印、授权最新状态和声部到位分别由 `prints.py`、`scores.py` 和 `partbooks.py` 控制。
+
+校准题登记出处：`POST /evaluator-anchors` 可带 `source_rehearsal`（来自哪场排练，登记即确认）或 `independent: true`（独立出的题，单独注明），两者皆无则为待确认；`POST /evaluator-anchors/{code}/provenance` 更正出处，`GET /evaluator-anchors` 核单。算权重时剔除出处为本场和待确认的校准题，其余照原算法。排榜在接单时快照听票与校准题出处，更正须在接单前提交才计入该次；任务失败后 `POST /jobs/{id}/retry` 重试仍用接单时快照。排序结果 `anchor_review` 列出每位评委实际使用的校准题及因出处被排除的题与原因。

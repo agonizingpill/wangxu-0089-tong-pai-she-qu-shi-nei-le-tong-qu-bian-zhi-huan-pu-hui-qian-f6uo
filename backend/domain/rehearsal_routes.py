@@ -20,10 +20,22 @@ def sheet(code: str, _actor=Depends(allow())):
         return {**rehearsals.rehearsal(conn, code), "candidates": rehearsals.candidates(conn, code)}
 
 
-@router.post("/evaluator-anchors", status_code=201)
-def calibration(form: rankings.AnchorForm, _actor=Depends(allow("admin"))):
+@router.get("/evaluator-anchors")
+def registered(_actor=Depends(allow())):
     with transaction() as conn:
-        return rankings.anchor(conn, form)
+        return {"anchors": rankings.registered(conn)}
+
+
+@router.post("/evaluator-anchors", status_code=201)
+def calibration(form: rankings.AnchorForm, actor=Depends(allow("admin"))):
+    with transaction() as conn:
+        return rankings.anchor(conn, form, actor["username"])
+
+
+@router.post("/evaluator-anchors/{code}/provenance")
+def provenance(code: str, form: rankings.ProvenanceForm, actor=Depends(allow("admin"))):
+    with transaction() as conn:
+        return rankings.correct_provenance(conn, code, form, actor["username"])
 
 
 @router.post("/rehearsals/{code}/ballots", status_code=201)
